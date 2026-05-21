@@ -16,12 +16,48 @@ The plugin blocks Discord from applying mute/deafen on your client, while still 
 
 ## Installation
 
-1. Clone or download this repository.
-2. Copy the plugin into your Vencord install:
-   - **Option A (folder):** Copy this repo into `src/userplugins/FakeDeafen/` so you have `src/userplugins/FakeDeafen/index.tsx`.
-   - **Option B (single file):** Copy `index.tsx` to `src/userplugins/FakeDeafen.tsx`.
-3. Rebuild Vencord and restart Discord.
-4. Enable **FakeDeafen** in **Settings → Vencord → Plugins**.
+You need a [Vencord source install](https://docs.vencord.dev/installing) first. Then add this plugin and run the commands below.
+
+### 1. Clone Vencord (first time only)
+
+```powershell
+cd $HOME\Documents
+git clone https://github.com/Vendicated/Vencord
+cd Vencord
+pnpm install --frozen-lockfile
+```
+
+### 2. Add FakeDeafen to userplugins
+
+**Option A — folder (recommended):**
+
+```powershell
+# Change the first path if your fake_deafen repo is somewhere else
+New-Item -ItemType Directory -Force -Path "$HOME\Documents\Vencord\src\userplugins\FakeDeafen"
+Copy-Item -Force "$HOME\Desktop\fake_deafen\index.tsx" "$HOME\Documents\Vencord\src\userplugins\FakeDeafen\index.tsx"
+```
+
+**Option B — single file:**
+
+```powershell
+Copy-Item -Force "$HOME\Desktop\fake_deafen\index.tsx" "$HOME\Documents\Vencord\src\userplugins\FakeDeafen.tsx"
+```
+
+### 3. Rebuild and inject
+
+Run these from your Vencord folder every time you change the plugin:
+
+```powershell
+cd $HOME\Documents\Vencord
+pnpm build
+pnpm inject
+```
+
+`pnpm inject` opens the Vencord Installer — patch your Discord install, then restart Discord.
+
+### 4. Enable the plugin
+
+Open **Settings → Vencord → Plugins** and turn on **FakeDeafen**.
 
 ## How to use
 
